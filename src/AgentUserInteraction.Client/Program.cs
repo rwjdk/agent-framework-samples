@@ -1,16 +1,20 @@
 ﻿//YouTube video that cover this sample: https://youtu.be/tDQc6lZUbYc
 
 using Microsoft.Agents.AI;
-using Microsoft.Agents.AI.AGUI;
 using Microsoft.Extensions.AI;
 using System.Text;
+using AGUI.Abstractions;
+using AGUI.Client;
 
 Console.Clear();
 HttpClient httpClient = new HttpClient();
 const string serverUrl = "http://localhost:5000";
 ConsoleColor textColor = ConsoleColor.White;
 
-AGUIChatClient chatClient = new AGUIChatClient(httpClient, serverUrl);
+AGUIChatClient chatClient = new AGUIChatClient(new AGUIChatClientOptions(httpClient, serverUrl)
+{
+    JsonSerializerOptions = AGUIJsonSerializerContext.Default.Options
+});
 AIAgent agent = chatClient.AsAIAgent(tools: [AIFunctionFactory.Create(ChangeColor, name: "change_color")]);
 
 //Note that certain Agent Feature do not work in AG-UI (Instructions and Sessions) so need to initialized/maintained manually
