@@ -26,7 +26,7 @@ string toolboxName = "my-toolbox";
 //Create a Toolbox and some tools
 AgentToolboxes toolboxClient = projectClient.AgentAdministrationClient.GetAgentToolboxes();
 
-MCPToolboxTool learnTool = new(serverLabel: "MicrosoftLearn")
+McpToolboxTool learnTool = new(serverLabel: "MicrosoftLearn")
 {
     Name = "ms_learn",
     ServerUri = new Uri("https://learn.microsoft.com/api/mcp"),
@@ -35,7 +35,7 @@ MCPToolboxTool learnTool = new(serverLabel: "MicrosoftLearn")
         new DefaultMcpToolCallApprovalPolicy("never"))
 };
 
-MCPToolboxTool trelloDotNetTool = new(serverLabel: "TrelloDotNet")
+McpToolboxTool trelloDotNetTool = new(serverLabel: "TrelloDotNet")
 {
     Name = "trello_dot_net_docs",
     ServerUri = new Uri("https://trellodotnetassistantbackend.azurewebsites.net/runtime/webhooks/mcp?code=Tools"),

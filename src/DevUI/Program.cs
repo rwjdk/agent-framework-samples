@@ -26,8 +26,11 @@ builder.Services.AddOpenAIResponses();
 builder.Services.AddOpenAIConversations();
 
 // Register "dummy" Agent
-builder.AddAIAgent("Comic Book Guy", "You are comic-book guy from The Simpsons")
-    .WithAITool(AIFunctionFactory.Create(GetWeather));
+builder.AddAIAgent("Comic Book Guy", (services, name) =>
+    services.GetRequiredService<IChatClient>().AsAIAgent(
+        name: name,
+        instructions: "You are comic-book guy from The Simpsons",
+        tools: [AIFunctionFactory.Create(GetWeather)]));
 
 //Build a "normal" Agent
 string realAgentName = "Real Agent";
@@ -68,20 +71,23 @@ if (!string.IsNullOrWhiteSpace(secrets.AnthropicApiKey))
 }
 
 // Register sample workflows
-IHostedAgentBuilder frenchTranslator = builder.AddAIAgent("french-translator", "Translate any text you get into French");
-IHostedAgentBuilder germanTranslator = builder.AddAIAgent("german-translator", "Translate any text you get into German");
+string[] translatorNames = ["french-translator", "german-translator"];
+builder.AddChatClientAgent(translatorNames[0], "Translate any text you get into French");
+builder.AddChatClientAgent(translatorNames[1], "Translate any text you get into German");
 
+#pragma warning disable MAAI001
 builder.AddWorkflow("translation-workflow-sequential", (sp, key) =>
 {
-    IEnumerable<AIAgent> agentsForWorkflow = new List<IHostedAgentBuilder>() { frenchTranslator, germanTranslator }.Select(ab => sp.GetRequiredKeyedService<AIAgent>(ab.Name));
+    IEnumerable<AIAgent> agentsForWorkflow = translatorNames.Select(sp.GetRequiredKeyedService<AIAgent>);
     return AgentWorkflowBuilder.BuildSequential(workflowName: key, agents: agentsForWorkflow);
 }).AddAsAIAgent();
 
 builder.AddWorkflow("translation-workflow-concurrent", (sp, key) =>
 {
-    IEnumerable<AIAgent> agentsForWorkflow = new List<IHostedAgentBuilder>() { frenchTranslator, germanTranslator }.Select(ab => sp.GetRequiredKeyedService<AIAgent>(ab.Name));
+    IEnumerable<AIAgent> agentsForWorkflow = translatorNames.Select(sp.GetRequiredKeyedService<AIAgent>);
     return AgentWorkflowBuilder.BuildConcurrent(workflowName: key, agents: agentsForWorkflow);
 }).AddAsAIAgent();
+#pragma warning restore MAAI001
 
 
 WebApplication app = builder.Build();

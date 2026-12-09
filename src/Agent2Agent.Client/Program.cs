@@ -6,6 +6,7 @@ using Microsoft.Extensions.AI;
 using A2A;
 
 using Microsoft.Agents.AI;
+using Microsoft.Agents.AI.A2A;
 using Shared;
 using System.ClientModel;
 using OpenAI;
@@ -17,8 +18,20 @@ await Task.Delay(1000);
 Secrets secrets = SecretsManager.GetSecrets();
 
 Utils.Gray("- Connecting to Remote Agent");
-A2ACardResolver agentCardResolver = new A2ACardResolver(new Uri("http://localhost:5000"));
-AIAgent remoteAgent = await agentCardResolver.GetAIAgentAsync();
+Uri agentEndpoint = new("http://localhost:5000");
+using HttpClient httpClient = new(new HttpClientHandler
+{
+    AllowAutoRedirect = false,
+    UseCookies = false,
+    CheckCertificateRevocationList = true
+});
+A2ACardResolver agentCardResolver = new(agentEndpoint, httpClient);
+#pragma warning disable MAAI001
+AIAgent remoteAgent = await agentCardResolver.GetAIAgentAsync(
+    allowedHosts: [agentEndpoint.Authority],
+    agentOptions: new A2AAgentOptions { AllowAgentCardHostsInsecureHttp = true },
+    httpClient: httpClient);
+#pragma warning restore MAAI001
 
 Utils.Separator();
 
