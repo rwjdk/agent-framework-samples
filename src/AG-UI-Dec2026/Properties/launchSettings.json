@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "AG-UI-Dec2026": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:57750;http://localhost:57751"
+    }
+  }
+}

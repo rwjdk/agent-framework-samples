@@ -1,0 +1,68 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #172635;
+  background: #edf2f6;
+}
+
+body { margin: 0; }
+
+.chat {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 48rem);
+  height: min(52rem, 100dvh - 2rem);
+  margin: 1rem auto;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #d5dfe6;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+header, form {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 1rem;
+}
+
+header { justify-content: space-between; border-bottom: 1px solid #d5dfe6; }
+h1 { margin: 0; font-size: 1.15rem; }
+
+.transcript {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 1rem;
+}
+
+.message {
+  align-self: flex-start;
+  max-width: 85%;
+  padding: .65rem .85rem;
+  background: #eef2f5;
+  border-radius: .75rem;
+  overflow-wrap: anywhere;
+}
+
+.message.user { align-self: flex-end; background: #dceef4; }
+.message strong { font-size: .8rem; }
+.message p { margin: .2rem 0 0; white-space: pre-wrap; }
+.empty, .status { margin: 0; color: #526371; }
+.error { margin: 0; padding: .75rem 1rem; color: #952927; background: #fff1ef; }
+
+form { border-top: 1px solid #d5dfe6; }
+
+input, button {
+  font: inherit;
+  padding: .55rem .75rem;
+  border: 1px solid #aebcc8;
+  border-radius: .5rem;
+}
+
+input { flex: 1; min-width: 0; }
+button { cursor: pointer; color: inherit; background: white; }
+button[type="submit"] { color: white; background: #175871; border-color: #175871; }
+button:disabled { opacity: .55; cursor: default; }

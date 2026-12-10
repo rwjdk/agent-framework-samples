@@ -72,7 +72,11 @@ public static class Utils
 
     public static void Init(string? title = null)
     {
-        Console.Clear();
+        if (!Console.IsOutputRedirected)
+        {
+            Console.Clear();
+        }
+
         Console.OutputEncoding = Encoding.UTF8;
         if (!string.IsNullOrWhiteSpace(title))
         {

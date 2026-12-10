@@ -1,0 +1,60 @@
+@page "/todo"
+@implements IDisposable
+@inject TodoService Todos
+
+<PageTitle>Todo</PageTitle>
+
+<h1>Todo</h1>
+
+<form class="mb-3" @onsubmit="AddFromForm" @onsubmit:preventDefault>
+    <label class="form-label" for="todo-title">New todo</label>
+    <div class="input-group">
+        <input id="todo-title" class="form-control" maxlength="@TodoService.MaxTitleLength"
+               required @bind="title" @bind:event="oninput" />
+        <button class="btn btn-primary" type="submit" disabled="@string.IsNullOrWhiteSpace(title)">Add</button>
+    </div>
+</form>
+
+@if (Todos.Items.Count == 0)
+{
+    <p>No todos yet.</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var item in Todos.Items)
+        {
+            <li @key="item.Id" class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                @item.Title
+                @if (item.Completed)
+                {
+                    <span class="text-body-secondary">Done</span>
+                }
+                else
+                {
+                    <button class="btn btn-outline-secondary btn-sm" @onclick="() => Todos.Complete(item.Id)"
+                            aria-label="@($"Complete {item.Title}")">Complete</button>
+                }
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private string title = "";
+
+    protected override void OnInitialized() => Todos.Changed += OnTodosChanged;
+
+    private void OnTodosChanged() => StateHasChanged();
+
+    public void Dispose() => Todos.Changed -= OnTodosChanged;
+
+    private void AddFromForm()
+    {
+        if (!string.IsNullOrWhiteSpace(title) && title.Length <= TodoService.MaxTitleLength)
+        {
+            Todos.Add(title);
+            title = "";
+        }
+    }
+}

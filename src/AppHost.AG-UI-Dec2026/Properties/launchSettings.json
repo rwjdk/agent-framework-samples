@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "https": {
+      "commandName": "Project",
+      "applicationUrl": "https://localhost:15726",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development",
+        "ASPIRE_DASHBOARD_OTLP_ENDPOINT_URL": "https://localhost:19726",
+        "ASPIRE_RESOURCE_SERVICE_ENDPOINT_URL": "https://localhost:20726"
+      }
+    }
+  }
+}

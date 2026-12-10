@@ -1,0 +1,60 @@
+@using System.Text.Json
+@implements IDisposable
+@inject IJSRuntime Js
+
+<span hidden @ref="registrationAnchor"></span>
+
+@code {
+    [Parameter, EditorRequired]
+    public Tool[] Tools { get; set; } = [];
+
+    private ElementReference registrationAnchor;
+    private DotNetObjectReference<BrowserTools>? callback;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        callback = DotNetObjectReference.Create(this);
+        try
+        {
+            await using var module = await Js.InvokeAsync<IJSObjectReference>(
+                "import", "./Components/BrowserTools.razor.js");
+            if (callback is not null)
+            {
+                var definitions = Tools.Select(tool => new
+                {
+                    tool.Name,
+                    tool.Description,
+                    tool.InputSchema,
+                    annotations = new { readOnlyHint = tool.ReadOnly }
+                }).ToArray();
+                await module.InvokeVoidAsync("register", registrationAnchor, definitions, callback);
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+            // The browser disconnected during registration.
+        }
+    }
+
+    [JSInvokable]
+    public object Execute(string name, JsonElement input) =>
+        Tools.Single(tool => tool.Name == name).Execute(input);
+
+    public void Dispose()
+    {
+        callback?.Dispose();
+        callback = null;
+    }
+
+    public sealed record Tool(
+        string Name,
+        string Description,
+        bool ReadOnly,
+        Func<JsonElement, object> Execute,
+        object? InputSchema = null);
+}

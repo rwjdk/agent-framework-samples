@@ -1,0 +1,76 @@
+@using System.Text.Json
+@inject TodoService Todos
+@inherits LayoutComponentBase
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+<BrowserTools Tools="@tools" />
+
+@code {
+    private BrowserTools.Tool[] tools = [];
+
+    protected override void OnInitialized()
+    {
+        tools =
+        [
+            new("list_todos", "List todo IDs, titles, and completion status.", true,
+                _ => new { items = Todos.Items.ToArray() }),
+            new("add_todo", "Add a todo to the list.", false, AddFromTool,
+                new
+                {
+                    type = "object",
+                    properties = new { title = new { type = "string", minLength = 1, maxLength = TodoService.MaxTitleLength } },
+                    required = new[] { "title" },
+                    additionalProperties = false
+                }),
+            new("complete_todo", "Mark a todo as done using its ID from list_todos.", false, CompleteFromTool,
+                new
+                {
+                    type = "object",
+                    properties = new { id = new { type = "integer", minimum = 1 } },
+                    required = new[] { "id" },
+                    additionalProperties = false
+                })
+        ];
+    }
+
+    private object AddFromTool(JsonElement input)
+    {
+        var value = input.ValueKind == JsonValueKind.Object &&
+            input.TryGetProperty("title", out var property) && property.ValueKind == JsonValueKind.String
+            ? property.GetString()
+            : null;
+        return Todos.Add(value);
+    }
+
+    private object CompleteFromTool(JsonElement input)
+    {
+        if (input.ValueKind != JsonValueKind.Object || !input.TryGetProperty("id", out var property) ||
+            property.ValueKind != JsonValueKind.Number || !property.TryGetInt32(out var id))
+        {
+            throw new ArgumentException("Provide an integer todo ID.", nameof(input));
+        }
+
+        return Todos.Complete(id);
+    }
+}

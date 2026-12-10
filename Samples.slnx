@@ -7,6 +7,10 @@
     <Project Path="src/Agent2Agent.Server/Agent2Agent.Server.csproj" Id="b09023f3-c25e-4668-a956-4e60cd2678d1" />
   </Folder>
   <Folder Name="/AG-UI (Agent User Interaction)/" />
+  <Folder Name="/AG-UI (Agent User Interaction)/AG-UI-Dec2026/">
+    <Project Path="src/AG-UI-Dec2026/AG-UI-Dec2026.csproj" />
+    <Project Path="src/AppHost.AG-UI-Dec2026/AppHost.AG-UI-Dec2026.csproj" />
+  </Folder>
   <Folder Name="/AG-UI (Agent User Interaction)/Advanced/">
     <Project Path="src/AgentUserInteraction.Advanced.BlazorWasmClient/AgentUserInteraction.Advanced.BlazorWasmClient.csproj" Id="8e28142c-91a0-47d6-8986-d1a46365f05b" />
     <Project Path="src/AgentUserInteraction.Advanced.Server/AgentUserInteraction.Advanced.Server.csproj" Id="72ab5e60-50a7-4f9e-9c5e-ddbe2c564dc7" />
@@ -57,6 +61,7 @@
   <Folder Name="/DevUI/">
     <Project Path="src/DevUI/DevUI.csproj" />
   </Folder>
+  <Folder Name="/DurableAgentFramework/" />
   <Folder Name="/DurableAgentFramework/Legacy/">
     <Project Path="src/FunctionApp.HelloAI/FunctionApp.HelloAI.csproj" Id="967397ed-0e3d-4a50-ac57-076a6b077b7f" />
   </Folder>
@@ -237,6 +242,9 @@
     <Project Path="src/ZeroToRag-AzureOpenAI-SqlServer/ZeroToRag-AzureOpenAI-SqlServer.csproj" />
     <Project Path="src/ZeroToRag-Google-InMemory/ZeroToRag-Google-InMemory.csproj" />
     <Project Path="src/ZeroToRag-OpenAI-InMemory/ZeroToRag-OpenAI-InMemory.csproj" />
+  </Folder>
+  <Folder Name="/WebMCP/">
+    <Project Path="src/WebMcp/WebMcp.csproj" Id="c62e2aab-c7c1-41cf-8858-a8c30b0979af" />
   </Folder>
   <Project Path="src/Shared/Shared.csproj" />
 </Solution>
