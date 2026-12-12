@@ -40,6 +40,7 @@
     <Project Path="src/ToolCalling.OnTheFlyToolCallInjection/ToolCalling.OnTheFlyToolCallInjection.csproj" Id="6143c203-a20e-4034-a76a-9d3cc82a5075" />
   </Folder>
   <Folder Name="/Audio/">
+    <Project Path="src/AudioUnderstanding/AudioUnderstanding.csproj" />
     <Project Path="src/GenerateSpeech/GenerateSpeech.csproj" Id="18b4fc86-718e-4525-a284-8b243182db3c" />
     <Project Path="src/SpeechToText/SpeechToText.csproj" Id="5424a206-fd7a-4957-818b-24a586331971" />
   </Folder>
