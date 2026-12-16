@@ -19,7 +19,7 @@ OpenAIClient client = new(new ApiKeyCredential(SecretsManager.GetOpenAICredentia
 });
 OpenAIFileClient files = client.GetOpenAIFileClient();
 
-Utils.Gray("Uploading the tennis rally...");
+Utils.Yellow("Uploading the tennis rally...");
 using HttpClient http = new();
 byte[] video = await http.GetByteArrayAsync(videoUrl);
 OpenAIFile file = await files.UploadFileAsync(BinaryData.FromBytes(video), "tennis-rally.mp4", FileUploadPurpose.UserData);
@@ -34,7 +34,7 @@ try
         }
     }, model: "gpt-6.3-astra");
 
-    Utils.Green(question);
+    Utils.Gray(question);
     AgentResponse response = await agent.RunAsync(question);
 
     Console.WriteLine(response.Text);
