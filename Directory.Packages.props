@@ -60,6 +60,7 @@
     <PackageVersion Include="Microsoft.Agents.AI.Hosting.AGUI.AspNetCore" Version="1.29.0-preview.261207.1" />
     <PackageVersion Include="Microsoft.Agents.AI.Hosting.AzureFunctions" Version="1.16.1" />
     <PackageVersion Include="Microsoft.Agents.AI.DurableTask" Version="1.16.1" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageVersion Include="Microsoft.DurableTask.Client.AzureManaged" Version="1.27.0" />
     <PackageVersion Include="Microsoft.DurableTask.Worker.AzureManaged" Version="1.27.0" />
     <PackageVersion Include="Microsoft.Agents.AI.Hyperlight" Version="1.29.0-preview.261207.1" />

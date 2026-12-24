@@ -249,4 +249,5 @@
     <Project Path="src/WebMcp/WebMcp.csproj" Id="c62e2aab-c7c1-41cf-8858-a8c30b0979af" />
   </Folder>
   <Project Path="src/Shared/Shared.csproj" />
+  <Project Path="src/SimpleChatLoop/SimpleChatLoop.csproj" />
 </Solution>
